@@ -9,6 +9,7 @@
 | `gorchitect serve` | JSON-RPC engine over stdio ([protocol](../architecture/protocol.md)) | MVP |
 | `gorchitect diagram list\|new\|cleanup` | Manage diagram files | MVP |
 | `gorchitect check [--format text\|json\|sarif]` | Enforce rules; exit 1 on violations | v1 |
+| `gorchitect diff <base> [<head>] [--format text\|json]` | Show structural changes between git refs; without `<head>`, compare with the working tree | MVP |
 | `gorchitect export <diagram> --format svg\|mermaid [-o file]` | Render with the saved layout | v1 |
 
 ## Config (`.gorchitect/config.yaml`)
@@ -31,9 +32,13 @@ rules:
 ignore:
   - "**/*_test.go"
   - "internal/mocks/..."
+critical:                 # ranked first in the architecture diff (F-17)
+  - "internal/payment/..."
 ```
 
 Package patterns use Go's `...` wildcard syntax.
+
+The layer named `domain` is the source for the [entity view](../product/features.md#views) (F-12).
 
 ## Rule evaluation
 

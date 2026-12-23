@@ -29,6 +29,25 @@ Format: *As a … I want … so that …*, followed by acceptance criteria (AC) 
 **US-13: Spot coupling problems.** As an architect, I want package metrics and cycle detection so that I can prioritize refactors.
 - Features: F-04, F-07
 
+**US-14: Review the design of a large change.** As an architect, I want to see what a PR changes structurally so that I can review thousands of AI-written lines by their design decisions.
+- AC: Comparing two git refs lists changed packages, types, fields, methods and relationships. Functions with only body changes are listed by name, without the code. From v1, it also shows renames and new rule violations, riskiest first.
+- Features: F-15, F-17 · Reqs: REV-1, REV-2, REV-5, REV-6, REV-7, CLI-6
+
+**US-15: Review the domain model.** As an architect, I want to see the entities of my domain layer and their relationships so that I catch modeling mistakes before code is built on them.
+- AC: Entities appear without any struct tags. Without a configured domain layer, I can pick the packages.
+- Features: F-12 · Reqs: REV-3
+
+**US-16: Find repeated logic.** As a tech lead, I want likely duplicate functions and types pointed out so that repeated logic doesn't pile up.
+- AC: Each candidate links to both locations. Candidates don't fail CI by default.
+- Features: F-16 · Reqs: REV-4
+
+**US-17: Keep AI agents within the architecture.** As an architect, I want AI agents to know the rules and existing structure so that they make fewer design mistakes in the first place.
+- AC: An agent can read the layers, rules and existing types, and see violations before the change reaches review. No code leaves the machine through gorchitect.
+- Features: F-18 · Reqs: REV-8
+
+**US-18: Know why the design changed.** As an architect, I want structural changes linked to a decision record so that I review the reasoning, not only the result.
+- Features: F-19 · Reqs: REV-9
+
 ## New team member
 
 **US-20: Onboard with curated views.** As a newcomer, I want to browse the architecture tree and the team's saved diagrams so that I understand the system quickly.

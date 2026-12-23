@@ -1,28 +1,31 @@
 # gorchitect
 
-**Review the architecture, not every line.** Live, interactive architecture diagrams for Go, in VS Code, in your docs and in CI.
+**Review the architecture first.** Live, interactive architecture diagrams for Go, in VS Code, in your docs and in CI.
 
 > **Status: design phase.** This repository holds the product and design documentation. The features below are planned; see the [roadmap](docs/product/roadmap.md).
 
 ## Vision
 
-AI now writes code faster than anyone can review it line by line. Engineers should still own the engineering: the domain model, the architecture and the decisions behind them.
+AI can now produce code faster than people can carefully review it. Engineers should still own the engineering: the domain model, the architecture and the decisions behind them.
 
 ## Mission
 
-Help engineers catch the most expensive mistakes first. A wrong domain entity or a dependency in the wrong direction leads to costly rework, while a flawed function body is usually cheap to fix later.
+Help engineers spend their limited review time where mistakes cost the most. A wrong domain entity or a dependency in the wrong direction spreads through the codebase and gets more expensive to fix over time. Most implementation mistakes stay local and are cheaper to fix.
 
 ## How gorchitect helps
 
-- **Keep the speed of AI without giving up the engineering.** AI writes the implementation; you stay the architect and own the design and its decisions.
+- **Keep the speed of AI without giving up the engineering.** AI writes much of the implementation; you stay the architect and own the design and its decisions.
 - **Focus on what matters.** gorchitect abstracts away thousands of lines of code, leaving the structure and decisions that need your judgment.
+- **Prevent mistakes, not just find them.** AI agents get your architecture rules and existing structure while they code.
 
-| Expensive mistake | What you review instead of every line |
+| Expensive mistake | How you catch it |
 |---|---|
-| Wrong domain model | Type diagrams and an entity view: entities, fields and relationships at a glance |
+| Wrong domain model | An entity view: entities, fields and relationships at a glance |
 | Dependencies in the wrong direction | A package graph with cycle detection, plus layer rules checked live and in CI |
-| Poor structure and coupling | Coupling metrics, interface implementations and call graphs |
-| Design drift across large AI changes | An architecture diff showing what changed structurally between two git refs |
+| Design drift in large changes | An architecture diff showing what changed structurally between two git refs, riskiest first |
+| Repeated logic | Likely duplicate functions and types, flagged for review |
+
+**What it doesn't replace:** tests, security review, or a close look at critical code such as business rules, permissions, data migrations and concurrency. gorchitect shows you where to look closely; it doesn't prove the code is correct.
 
 ## Key features
 

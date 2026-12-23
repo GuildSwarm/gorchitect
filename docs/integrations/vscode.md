@@ -25,6 +25,7 @@
 | `gorchitect.showInDiagram` | Reveal the current symbol in the open diagram |
 | `gorchitect.focus` | Open a focus view (N-hop) for the current symbol |
 | `gorchitect.relayout` | Re-layout unpinned nodes |
+| `gorchitect.compare` | Show the architecture diff against a git ref (v1) |
 | `gorchitect.cleanupOrphans` | Remove orphans |
 | `gorchitect.export` | Export the current diagram (SVG/Mermaid) |
 | `gorchitect.restartEngine` | Restart the engine |

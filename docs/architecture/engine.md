@@ -8,6 +8,7 @@ A single binary, `gorchitect`, that serves as both the CLI and the JSON-RPC serv
 - Build the [model](model-schema.md) and compute diffs.
 - Read and write [diagram layout files](layout-format.md) and `.gorchitect/config.yaml`.
 - Evaluate architecture rules; produce diagnostics and SARIF.
+- Compare the models of two git refs (architecture diff).
 - Export diagrams (SVG via the shared renderer, Mermaid natively).
 
 ## Libraries
@@ -51,6 +52,12 @@ flowchart TD
 3. Diff old and new element/edge sets by ID → `added`, `removed`, `changed`.
 4. Analyze lazily: load the package graph first, and load type detail only for packages in open diagrams or expanded tree nodes.
 
+## Architecture diff
+
+1. Load the model for each git ref from a temporary checkout, so the user's working tree is never touched (REV-1).
+2. Compare elements and edges by [stable ID](model-schema.md#ids). From v1, match renames by fingerprint; until then a rename shows as removed + added. Compare a hash of each function body to list functions whose body changed (REV-6).
+3. From v1, evaluate the rules on both models with the head's config and report new and fixed violations. Report any change to layers, rules or ignores in `config.yaml` too, so a change can't hide a violation by loosening the rules.
+
 ## Code layout
 
 ```
@@ -64,7 +71,10 @@ engine/
     │   ├── implements/
     │   ├── deps/          # package graph, cycles
     │   ├── metrics/
+    │   ├── entities/      # domain layer view
+    │   ├── duplicates/    # v2
     │   └── callgraph/     # v2
+    ├── compare/           # architecture diff between git refs
     ├── rules/             # config.yaml rules, SARIF
     ├── diagram/           # *.gorch.json read/write, migrations, deterministic encoding
     ├── rpc/               # JSON-RPC server

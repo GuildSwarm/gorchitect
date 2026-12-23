@@ -16,3 +16,5 @@
 | **Host** | The environment running the renderer (VS Code webview, Astro, CLI) |
 | **Snapshot** | Exported model with commit SHA, used for docs builds |
 | **Layer** | Named group of packages defined in `config.yaml` for rules and grouping |
+| **Entity** | A type in the domain layer, shown in the entity view |
+| **Architecture diff** | Structural changes between two git refs, by element and relationship instead of by line |

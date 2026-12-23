@@ -46,6 +46,7 @@ The engine rejects requests whose `protocolVersion` major doesn't match its own 
 | `model/subscribe` | C→E | Start receiving diffs for a scope |
 | `model/didChange` | E→C | `{ revision, diff }` ([diff format](model-schema.md#diff)) |
 | `model/locate` | C→E | `{ path, line, col }` → element ID at the cursor |
+| `model/compare` | C→E | `{ base, head? }` git refs → structural changes and rule violations (v1); no `head` means the working tree |
 
 ## Diagrams
 

@@ -30,6 +30,20 @@ Priority: **M** = must (MVP), **S** = should (v1), **C** = could (later).
 | LAY-8 | Version the format, publish a JSON Schema and ship migrations | M |
 | LAY-9 | Write files atomically (temp + rename), debounce saves after drag ends, reload on external change | M |
 
+## Design review: `REV`
+
+| ID | Requirement | P |
+|---|---|---|
+| REV-1 | Compare the models of two git refs, or a ref and the working tree, by stable ID; never modify the user's working tree or index | M |
+| REV-2 | Report added, removed and changed elements and relationships | M |
+| REV-3 | Build the entity view from the domain layer; never require struct tags | S |
+| REV-4 | Report likely duplicate functions and types as candidates with both locations; never fail `gorchitect check` because of them by default | C |
+| REV-5 | Include renamed elements, new or fixed rule violations, and changes to the rules themselves in the diff | S |
+| REV-6 | List functions and methods whose body changed, without showing the code | M |
+| REV-7 | Rank changes by risk and show why each one is ranked high; let users mark critical packages in `config.yaml` | S |
+| REV-8 | Expose layers, rules, structure and check results to AI agents in a machine-readable form, locally only | S |
+| REV-9 | Link changed elements to decision records | C |
+
 ## Rendering: `REN`
 
 | ID | Requirement | P |
@@ -74,6 +88,7 @@ Priority: **M** = must (MVP), **S** = should (v1), **C** = could (later).
 | CLI-3 | `gorchitect check` enforces rules; non-zero exit on violations; SARIF output | S |
 | CLI-4 | `gorchitect export` renders saved diagrams to SVG/Mermaid with the user's layout | S |
 | CLI-5 | Distribute via `go install`, GitHub Releases, and npm platform packages (`optionalDependencies`) | S |
+| CLI-6 | `gorchitect diff` reports structural changes between git refs as text or JSON | M |
 
 ## Non-functional: `NFR`
 
@@ -85,4 +100,4 @@ Priority: **M** = must (MVP), **S** = should (v1), **C** = could (later).
 | NFR-4 | Local only: code never leaves the machine; no telemetry by default | M |
 | NFR-5 | Support the two latest Go releases (matching Go's support policy) | M |
 | NFR-6 | Version the protocol and schemas; reject incompatible versions with a clear error | M |
-| NFR-7 | Open source license (see [open questions](../open-questions.md)) | M |
+| NFR-7 | Open source under [Apache-2.0](../../LICENSE) | M |

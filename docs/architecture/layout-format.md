@@ -47,7 +47,7 @@ A **user-authored** file that stores which elements a diagram shows and where th
 
 | Field | Notes |
 |---|---|
-| `kind` | `types` · `packages` · `calls` · `routes` · … (which view) |
+| `kind` | `types` · `entities` · `packages` · `calls` · `routes` · … (which view) |
 | `nodes` | Map keyed by element ID. Elements listed here are shown in the diagram |
 | `w`, `h` | Stored so rendering is identical everywhere (REN-4) |
 | `pinned` | Re-layout never moves the node |

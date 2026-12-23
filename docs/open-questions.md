@@ -12,3 +12,5 @@
 | Q8 | Multi-root VS Code workspaces | One engine per root · one engine with multiple roots | |
 | Q9 | Use gopls for anything? | No · navigation fallback | ADR-0001 keeps the engine independent |
 | Q10 | Governance | Solo maintainer · org with maintainers | Decide before 0.1 public release |
+| Q11 | How to detect duplicates (F-16)? | Same signature · normalized syntax tree · call similarity | Must keep false positives low |
+| Q12 | How do AI agents get context (F-18)? | CLI with JSON output · MCP server · generated instructions file | Should work with several agents |

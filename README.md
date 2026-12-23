@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/gorchitect_logo.jpeg" alt="gorchitect logo" width="200">
+</p>
+
 # gorchitect
 
 **Review the architecture first.** Live, interactive architecture diagrams for Go, in VS Code, in your docs and in CI.
@@ -74,8 +78,12 @@ gorchitect/
 
 ## Project home
 
+<a href="https://github.com/open-sw-dev-tools"><img src="docs/assets/open-sw-dev-tools_logo.jpeg" alt="open-sw-dev-tools logo" width="80"></a>
+
 gorchitect has been intended for the [open-sw-dev-tools](https://github.com/open-sw-dev-tools) organization since the beginning. It is hosted under GuildSwarm for now and will move there later. It is, and always will be, open source.
 
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+The gorchitect logo is based on the Go gopher, designed by [Renee French](https://reneefrench.blogspot.com/) and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
